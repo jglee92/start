@@ -31,10 +31,18 @@ git pull *>> $log
 
 # us_screener(미국) 레포도 아침에 로컬로 당겨온다 — 한국어 미국 브리핑(kr_briefing.txt)·
 # 카드가 그 레포 content_out에 쌓이므로, 네이버에 붙일 수 있게 로컬로 내려받는다.
+#
+# 2026-12-07: 이 pull이 실패해도 아무 로그도 안 남아(종료 코드 체크가 없었음),
+# 깃 자격증명이 며칠간 조용히 실패하는 바람에 원격은 12/6까지 정상 생성됐는데
+# 로컬만 12/2에 멈춰 선 채 5일을 방치됨(사용자 신고로 발견). 실패 시 최소한
+# 로그에는 남도록 종료 코드 체크 추가.
 $us = Join-Path $env:USERPROFILE 'Desktop\STOCK_PROJECT\us_screener'
 if (Test-Path $us) {
     Log 'ensure_content: us_screener pull'
     git -C $us pull *>> $log
+    if ($LASTEXITCODE -ne 0) {
+        Log "ensure_content: WARNING us_screener pull FAILED (exit $LASTEXITCODE) - local copy may be stale"
+    }
 }
 
 # Integrity: a clean pull once left tracked files locally missing
