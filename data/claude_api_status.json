@@ -1,12 +1,12 @@
 {
- "total_calls": 349,
- "total_success": 347,
+ "total_calls": 350,
+ "total_success": 348,
  "total_fallbacks": 2,
  "by_reason": {
   "no_api_key": 1,
   "other": 1
  },
- "last_success": "2026-12-21T20:31:56.728486+00:00",
+ "last_success": "2026-12-22T20:31:52.215998+00:00",
  "last_fallback": "2026-08-12T21:29:58.202865+00:00",
  "recent_failures": [
   {
