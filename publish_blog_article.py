@@ -119,8 +119,9 @@ def main():
         published = set(st.get("published", []))
         nxt = next((p for p in queue if p not in published), None)
     if not nxt:
-        print("::warning::발행할 글이 없습니다(큐 비었고 자동 생성도 안 됨). 스킵.")
-        return
+        # 경고만 내고 성공 처리하면 주제 소진을 몇 주간 못 알아챈다 → 실패로 알린다.
+        print("::error::발행할 글이 없습니다(큐 비었고 자동 생성도 안 됨). topics.txt를 확인하세요.")
+        sys.exit(1)
 
     src = os.path.join(ARTICLES_DIR, *nxt.split("/"))
     if not os.path.exists(src):

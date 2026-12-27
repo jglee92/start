@@ -1039,7 +1039,8 @@ def stock_page(code: str):
     disclosures = api_disclosures(code).get("items", [])
     return render_stock_page(code, name, summary, financials, prices_l, news,
                              themes, disclosures, period_returns, f"{BASE_URL}/s/{code}",
-                             audit, quarterly, noindex=not _stock_index_worthy(code))
+                             audit, quarterly, noindex=not _stock_index_worthy(code),
+                             price_asof=prices[-1][0] if prices else None)
 
 
 def _weekly_ctx():

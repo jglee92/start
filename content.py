@@ -581,11 +581,15 @@ def _quarterly_rows_html(quarterly):
 
 def render_stock_page(code, name, summary, financials, prices, news, themes,
                       disclosures, period_returns, canonical, audit=None, quarterly=None,
-                      noindex=False):
+                      noindex=False, price_asof=None):
     def eok(v):
         return "–" if v is None else f"{round(v/1e8):,}"
     head = f'<h1>{_ic("barchart")} {_esc(name)} <span class="muted" style="font-size:15px">{_esc(code)}</span></h1>'
     head += '<p class="muted">재무제표·건강검진 점수·밸류에이션과 관련 뉴스를 한 페이지에서.</p>'
+    if price_asof:
+        head += (f'<p class="muted" style="font-size:13px">최종 업데이트: 주가 '
+                 f'<time datetime="{_esc(price_asof)}">{_esc(price_asof)}</time> 종가 기준 · '
+                 f'재무는 DART 공시 기준</p>')
     head += _audit_html(audit)
     kpi = ""
     dims_html = ""
